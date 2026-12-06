@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d1b1e">
+<title>أدعيتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1b1e; --bg2:#12262a; --card:#163035; --line:#24474d;
+    --gold:#d8b46a; --gold2:#f0d79c; --text:#ece6d6; --muted:#9fb3ad;
+    --green:#3f8f7a; --fs:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);
+    min-height:100vh;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(216,180,106,.12), transparent 40%),
+      radial-gradient(circle at 85% 100%, rgba(63,143,122,.14), transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d8b46a' stroke-opacity='.13' stroke-width='1'%3E%3Cg id='s'%3E%3Crect x='30' y='30' width='36' height='36'/%3E%3Crect x='30' y='30' width='36' height='36' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3C/g%3E%3Crect x='-18' y='-18' width='36' height='36'/%3E%3Crect x='-18' y='-18' width='36' height='36' transform='rotate(45 0 0)'/%3E%3Crect x='78' y='-18' width='36' height='36'/%3E%3Crect x='78' y='-18' width='36' height='36' transform='rotate(45 96 0)'/%3E%3Crect x='-18' y='78' width='36' height='36'/%3E%3Crect x='-18' y='78' width='36' height='36' transform='rotate(45 0 96)'/%3E%3Crect x='78' y='78' width='36' height='36'/%3E%3Crect x='78' y='78' width='36' height='36' transform='rotate(45 96 96)'/%3E%3Cpath d='M25 0L30 30M0 25L30 30M71 0L66 30M96 25L66 30M25 96L30 66M0 71L30 66M71 96L66 66M96 71L66 66'/%3E%3C/g%3E%3C/svg%3E");
+    background-attachment:fixed;
+  }
+  /* زخرفة الهيدر */
+  .orn{display:block;margin:10px auto 0;width:220px;height:22px;opacity:.85}
+  section.dua h2::before, section.dua h2::after{content:" ۞ ";color:var(--gold);font-size:16px;opacity:.75}
+  section.dua::after{
+    content:"";position:absolute;left:-40px;bottom:-40px;width:140px;height:140px;opacity:.07;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23f0d79c' stroke-width='1.2'%3E%3Crect x='20' y='20' width='60' height='60'/%3E%3Crect x='20' y='20' width='60' height='60' transform='rotate(45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='22'/%3E%3Crect x='32' y='32' width='36' height='36' transform='rotate(22.5 50 50)'/%3E%3Crect x='32' y='32' width='36' height='36' transform='rotate(67.5 50 50)'/%3E%3Ccircle cx='50' cy='50' r='8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  header{
+    text-align:center;padding:34px 18px 18px;
+  }
+  .bism{font-family:'Amiri Quran','Amiri',serif;font-size:30px;color:var(--gold2);line-height:1.8}
+  header h1{font-family:'Amiri',serif;font-size:20px;font-weight:400;color:var(--muted);margin-top:4px}
+
+  nav{
+    position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;
+    padding:10px 12px;background:rgba(13,27,30,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav button{
+    font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;
+    background:transparent;color:var(--muted);border:1px solid var(--line);
+    padding:10px 22px;border-radius:999px;cursor:pointer;transition:.2s;
+  }
+  nav button.active{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+
+  main{max-width:760px;margin:0 auto;padding:18px 16px 80px}
+  .view{display:none}
+  .view.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* أدوات القراءة */
+  .tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    white-space:nowrap;font-family:'Tajawal';font-size:13px;color:var(--text);
+    background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;text-decoration:none;
+  }
+  .size{display:flex;gap:6px}
+  .size button{
+    width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
+    background:var(--bg2);color:var(--gold2);font-size:16px;font-weight:700;cursor:pointer;font-family:'Tajawal';
+  }
+
+  section.dua{
+    background:linear-gradient(180deg,var(--card),var(--bg2));
+    border:1px solid var(--line);border-radius:18px;
+    padding:22px 20px 14px;margin-bottom:18px;scroll-margin-top:70px;
+    position:relative;overflow:hidden;
+  }
+  section.dua::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  section.dua h2{
+    font-family:'Amiri',serif;font-size:24px;color:var(--gold2);text-align:center;margin-bottom:14px;
+  }
+  .dua p{
+    font-family:'Amiri',serif;font-size:var(--fs);line-height:2.05;
+    padding:10px 4px;border-bottom:1px dashed rgba(159,179,173,.18);
+    cursor:pointer;transition:opacity .25s,color .25s;
+  }
+  .dua p:last-child{border-bottom:none}
+  .dua p.ayah{
+    font-family:'Amiri Quran','Amiri',serif;text-align:center;color:var(--gold2);
+    font-size:calc(var(--fs) + 3px);
+  }
+  .dua p.done{opacity:.38}
+  .hint{text-align:center;font-size:13px;color:var(--muted);margin:4px 0 16px}
+  .reset-read{
+    display:block;margin:6px auto 0;font-family:'Tajawal';font-size:14px;
+    background:transparent;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:8px 18px;cursor:pointer;
+  }
+
+  /* التسبيح */
+  .salah-text{
+    font-family:'Amiri',serif;font-size:21px;line-height:2.1;text-align:center;
+    background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--gold);
+    border-radius:50% 50% 18px 18px / 70px 70px 18px 18px; /* شكل محراب */
+    padding:44px 22px 20px;margin-bottom:22px;color:var(--text);
+    box-shadow:inset 0 0 0 5px var(--bg2), inset 0 0 0 6px rgba(216,180,106,.35);
+  }
+  /* السبحة */
+  .rosary{position:relative;margin-top:16px;width:min(90vw,360px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+  .rosary svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  #ring{transform-origin:50px 50px;transition:transform .45s cubic-bezier(.34,1.4,.5,1)}
+  .bead{transition:fill .3s}
+  .pointer{filter:drop-shadow(0 0 4px rgba(240,215,156,.8))}
+  .round{margin-top:6px;font-size:14px;color:var(--muted)}
+  .round b{color:var(--gold2)}
+  .salah-text .lbl{display:block;font-family:'Tajawal';font-size:13px;color:var(--gold);margin-bottom:6px;letter-spacing:.5px}
+  .counter-wrap{display:flex;flex-direction:column;align-items:center}
+  .tap{
+    width:62%;aspect-ratio:1;border-radius:50%;z-index:2;
+    border:none;cursor:pointer;position:relative;user-select:none;
+    background:radial-gradient(circle at 35% 30%,#2a5a52,#143a35 60%,#0e2a27);
+    box-shadow:0 0 0 6px rgba(216,180,106,.25),0 0 0 14px rgba(216,180,106,.07),0 18px 40px rgba(0,0,0,.45);
+    color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transition:transform .08s;
+    touch-action:manipulation;
+  }
+  .tap:active{transform:scale(.96)}
+  .tap .num{font-family:'Tajawal';font-weight:700;font-size:52px;line-height:1}
+  .tap .sub{font-family:'Amiri',serif;font-size:15px;color:var(--muted);margin-top:8px}
+  .ripple{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}
+  .ripple.go{animation:rip .5s ease-out}
+  @keyframes rip{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.18)}}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:28px}
+  .stat{
+    background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;
+  }
+  .stat b{display:block;font-size:24px;color:var(--gold2);font-weight:700}
+  .stat span{font-size:13px;color:var(--muted)}
+  .milestone{
+    min-height:30px;margin-top:16px;text-align:center;font-family:'Amiri',serif;font-size:19px;color:var(--gold);
+    transition:opacity .4s;
+  }
+  .row-btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+  .row-btns button{
+    font-family:'Tajawal';font-size:14px;background:transparent;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;
+  }
+  .row-btns button.armed{color:#ffb4a8;border-color:#a85a4d}
+  .week{width:100%;margin-top:26px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .week h3{font-size:14px;color:var(--muted);font-weight:500;margin-bottom:12px;text-align:center}
+  .bars{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:110px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar i{display:block;width:100%;max-width:30px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--gold),#9c7c3c);min-height:3px;transition:height .4s}
+  .bar small{font-size:11px;color:var(--muted);margin-top:6px}
+  .bar em{font-style:normal;font-size:11px;color:var(--gold2);margin-bottom:4px}
+
+  footer{text-align:center;color:var(--muted);font-family:'Amiri',serif;font-size:17px;padding:10px 0 30px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>أدعيتي الخاصة</h1>
+  <svg class="orn" viewBox="0 0 220 22" fill="none" stroke="#d8b46a" stroke-width="1.2">
+    <path d="M0 11H85M135 11H220"/>
+    <rect x="101" y="3" width="16" height="16" transform="rotate(45 110 11)"/>
+    <rect x="102" y="3" width="16" height="16" transform="translate(-1 0)"/>
+    <circle cx="110" cy="11" r="3" fill="#d8b46a"/>
+    <circle cx="92" cy="11" r="2" fill="#d8b46a"/><circle cx="128" cy="11" r="2" fill="#d8b46a"/>
+  </svg>
+</header>
+
+<nav>
+  <button data-view="duas" class="active">الأدعية</button>
+  <button data-view="salah">الصلاة على النبي ﷺ</button>
+</nav>
+
+<main>
+  <!-- ======== الأدعية ======== -->
+  <div class="view active" id="duas">
+    <div class="tools">
+      <div class="chips">
+        <a class="chip" href="#s1">التوبة</a>
+        <a class="chip" href="#s2">الشكوى</a>
+        <a class="chip" href="#s3">النصر والعون</a>
+        <a class="chip" href="#s4">الرزق</a>
+        <a class="chip" href="#s5">الزواج</a>
+        <a class="chip" href="#s6">الفرج</a>
+      </div>
+      <div class="size">
+        <button id="fsDown" aria-label="تصغير الخط">أ-</button>
+        <button id="fsUp" aria-label="تكبير الخط">أ+</button>
+      </div>
+    </div>
+    <p class="hint">اضغط على أي فقرة بعد ما تقرأها علشان تعرف وصلت لفين</p>
+
+    <section class="dua" id="s1">
+      <h2>دعاء التوبة والحمد</h2>
+      <p>اللهم لك الحمد حتى ترضى، ولك الحمد إذا رضيت، ولك الحمد بعد الرضا، ولك الحمد في السراء والضراء، وفي العسر واليسر.</p>
+      <p>اللهم لك الحمد على نعمك التي أعلمها والتي لا أعلمها، وعلى سترك لي رغم تقصيري، وعلى رحمتك بي رغم ذنوبي.</p>
+      <p>اللهم صلِّ وسلم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين.</p>
+      <p>اللهم إني أستغفرك وأتوب إليك.</p>
+      <p>اللهم إني أتوب إليك توبة شاملة من جميع ذنوبي ومعاصيَّ، صغيرها وكبيرها، أولها وآخرها، سرها وعلانيتها، ما علمت منها وما لم أعلم، وما تذكرت منها وما نسيت.</p>
+      <p>اللهم اغفر لي كل ذنب استصغرته وهو عندك عظيم، وكل ذنب اعتدت عليه حتى غفلت عنه، وكل ذنب ارتكبته جهلًا أو عمدًا، وكل ذنب ظننت أنني أحسن صنعًا بفعله.</p>
+      <p>اللهم اغفر لي خطيئتي وجهلي وإسرافي في أمري وما أنت أعلم به مني.</p>
+      <p>اللهم إن كنت قد ظلمت أحدًا أو تعديت على حق أحد، بعلمي أو بغير علمي، فاهدني إلى إصلاح ما أفسدت، وأعني على رد الحقوق إلى أصحابها.</p>
+      <p>اللهم ارزقني توبة نصوحًا، وطهّر قلبي ونفسي، وأعني على ترك معاصيك، وثبّتني على طاعتك، ولا تكلني إلى نفسي طرفة عين.</p>
+    </section>
+
+    <section class="dua" id="s2">
+      <h2>دعاء الشكوى إلى الله</h2>
+      <p>يا رب، ها أنا بين يديك، عبدك الضعيف، الفقير إلى رحمتك، المحتاج إلى عونك وكرمك.</p>
+      <p>يا رب، أنت تعلم حالي، وتعلم ما في صدري، وتعلم ما عجز لساني عن قوله، وتعلم كم مرة بكيت وحدي ولم يعلم بحالي أحد.</p>
+      <p>اللهم إني أشكو إليك ضعفي وقلة حيلتي وعجزي وضيق صدري ووحشتي في غربتي.</p>
+      <p>يا رب، لقد تعبت من الغربة، وتعبت من الوحدة، وتعبت من كثرة المسؤوليات والخوف من المستقبل.</p>
+      <p>يا رب، اشتقت إلى بلدي وأهلي، واشتقت إلى حياة أجد فيها السكينة والأمان والاحتواء.</p>
+      <p>اللهم إني لا أعلم الحكمة مما أمر به، ولا أعلم متى يأتي الفرج، ولكني أسألك أن ترحم ضعفي، وأن تلطف بي في أقدارك.</p>
+      <p class="ayah">﴿أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ﴾</p>
+      <p class="ayah">﴿إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ﴾</p>
+      <p>اللهم آمن خوفي، وآنس وحشتي، وارحم ضعفي، وهوّن عليَّ ثقل أيامي، وسخّر لي من عبادك من يرحم ضعفي ويجبر خاطري ويؤنس وحدتي.</p>
+    </section>
+
+    <section class="dua" id="s3">
+      <h2>دعاء النصر والعون</h2>
+      <p class="ayah">﴿أَنِّي مَغْلُوبٌ فَانتَصِرْ﴾</p>
+      <p>يا رب، انصرني نصرًا من عندك، وأعنّي عونًا لا أملك أسبابه، وافتح لي أبوابًا لا أعلم طريقها.</p>
+      <p>اللهم انصرني على عجزي وقلة حيلتي، وعلى ضيق حالي، وعلى خوفي وحزني، وعلى كل ما أثقل قلبي وأرهق جسدي.</p>
+      <p>اللهم إني لا أملك من أمري إلا ما ملّكتني، ولا أستطيع تدبير حياتي إلا بعونك، فدبّر لي أمري كله.</p>
+      <p>اللهم ارزقني عونًا أراه وألمسه في حياتي، وفرجًا يطمئن به قلبي، وجبرًا يعوضني عن مرارة ما عشته.</p>
+      <p>اللهم لا تجعلني أسيرًا للعجز واليأس، وأرشدني إلى أبواب الخير، ويسّر لي أسباب الخروج من ضيقي.</p>
+    </section>
+
+    <section class="dua" id="s4">
+      <h2>دعاء الرزق وإنهاء الغربة</h2>
+      <p class="ayah">﴿رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ﴾</p>
+      <p>اللهم إني أسألك رزقًا حلالًا طيبًا واسعًا مباركًا، رزقًا عظيمًا يغيّر حالي إلى أحسن حال، ويكفيني ويغنيني ويعينني على مسؤولياتي.</p>
+      <p>اللهم ارزقني من حيث أحتسب ومن حيث لا أحتسب، وافتح لي من خزائن فضلك ما لا يخطر لي على بال.</p>
+      <p>يا رب، أنت تعلم مقدار حاجتي إلى المال، وتعلم أنني أريد به الاستقرار والعفاف وبر والديَّ وإسعاد من أحب.</p>
+      <p>اللهم ارزقني رزقًا يغنيني عن الغربة والاحتياج، وأستطيع به العودة إلى بلدي والعيش بين أهلي بعزة وكرامة واستقرار.</p>
+      <p>اللهم ارزقني عملًا مباركًا ومصدر رزق مستقرًا في بلدي، ولا تجعل البُعد عن أحبتي شرطًا لسعة رزقي.</p>
+      <p>اللهم أعني على بر والديَّ، وقضاء حوائجهما، وإسعادهما، وارزقني القدرة على إكرامهما دون أن تنهك نفسي أو يضعف جسدي.</p>
+      <p>اللهم ارزقني من المال ما أقضي به حاجتي، وأؤمّن به مستقبلي، وأعين به المحتاجين، وأفعل به الخير ابتغاء وجهك.</p>
+      <p>اللهم لا تحصر رزقي في باب واحد، وافتح لي من أبواب فضلك ما لا أعلمه ولا أتوقعه.</p>
+    </section>
+
+    <section class="dua" id="s5">
+      <h2>دعاء الزواج ورنيم</h2>
+      <p>اللهم إني أريد العفاف والزواج والاستقرار، فأسألك يا رب أن تعينني على ذلك من واسع فضلك.</p>
+      <p>اللهم أنت تعلم مقدار حبي لرنيم، وتعلم خوفي عليها، وتعلم أنني لم أتمنَّ لها يومًا أن تعيش في ضيق أو حزن بسببي.</p>
+      <p>اللهم اجبر خاطرها واجبر خاطري، وعوّضنا عن كل لحظة حزن وبُعد وقلق عشناها.</p>
+      <p>اللهم أعني على إتمام زواجنا، ويسّر لنا تجهيز بيتنا، واقضِ عنا حوائجنا، وبارك لنا في أموالنا وأعمارنا.</p>
+      <p>اللهم ارزقني القدرة على إكرامها وإسعادها وتحمل مسؤولياتي تجاهها.</p>
+      <p>اللهم ألّف بين قلوبنا، وأصلح ما بيننا، وارزقنا الرحمة والمودة والتفاهم، واجعل كلًّا منا سكنًا وأمانًا للآخر.</p>
+      <p>اللهم ارزقها القدرة على فهم تعبي، وارزقني القدرة على فهم تعبها، ولا تجعل ضيق الدنيا سببًا في كسر قلوبنا.</p>
+      <p>اللهم اجمعنا في بيت واحد على خير، وارزقنا حياة هادئة مطمئنة، وذرية صالحة، ورزقًا واسعًا مباركًا.</p>
+      <p>اللهم أتمم لنا زواجنا على خير، وارزقنا فرحة تعوضنا عن طول الانتظار ومرارة الغربة.</p>
+    </section>
+
+    <section class="dua" id="s6">
+      <h2>دعاء الفرج وجبر الخاطر</h2>
+      <p>يا رب، إني لا أطلب منك أن أفهم كل أقدارك، ولكني أسألك أن ترحم ضعفي فيها.</p>
+      <p>اللهم ارزقني من لطفك ما يؤنس وحشتي، ومن عونك ما يحمل عني ثقل أيامي، ومن فضلك ما يغنيني عن الغربة.</p>
+      <p>اللهم اجبر قلبي جبرًا يليق بعظيم كرمك، واشفِ جسدي ونفسي، وأذهب عني الحزن والهم والقلق.</p>
+      <p>اللهم إني أسألك فرجًا قريبًا مباركًا، ورزقًا واسعًا، ونصرًا وعونًا وتيسيرًا من عندك.</p>
+      <p>اللهم لا تجعل عودتي إلى أهلي أمنية بعيدة، ويسّر لي سبيلًا إليها بعزة وكرامة ورزق مبارك.</p>
+      <p>اللهم لا تجعل حاجتي إلى أحد من خلقك تذلني، ولا تجعل شدة حاجتي تدفعني إلى ما يضرني.</p>
+      <p>اللهم إني فوضت أمري إليك، واستودعتك أهلي ورنيم ومستقبلي وأحلامي وكل ما أخشى فقدانه.</p>
+      <p>اللهم اقضِ لي حاجاتي التي ذكرتها والتي نسيتها، والتي عجز لساني عن التعبير عنها، والتي لا يعلمها إلا أنت.</p>
+      <p>اللهم ارزقني من الخير أكثر مما سألتك، واصرف عني من الشر ما علمت وما لم أعلم.</p>
+      <p>اللهم اختر لي الخير، ويسّره لي، وأعني على الأخذ بأسبابه، وارزقني الرضا دون أن ينقطع رجائي فيك.</p>
+      <p>يا حي يا قيوم، برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين.</p>
+      <p>حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم.</p>
+      <p>لا حول ولا قوة إلا بالله.</p>
+      <p>وصلِّ اللهم وسلم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين.</p>
+      <p class="ayah">آمين يا رب العالمين</p>
+    </section>
+
+    <button class="reset-read" id="resetRead">ابدأ القراءة من الأول</button>
+  </div>
+
+  <!-- ======== الصلاة الإبراهيمية ======== -->
+  <div class="view" id="salah">
+    <div class="salah-text">
+      <span class="lbl">الصلاة الإبراهيمية</span>
+      اللهم صلِّ على محمد وعلى آل محمد، كما صليت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد.
+      اللهم بارك على محمد وعلى آل محمد، كما باركت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد.
+    </div>
+
+    <div class="counter-wrap">
+      <div class="rosary">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <radialGradient id="gGold" cx="35%" cy="30%" r="70%">
+              <stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#e2bd6e"/><stop offset="1" stop-color="#8a6526"/>
+            </radialGradient>
+            <radialGradient id="gWood" cx="35%" cy="30%" r="70%">
+              <stop offset="0" stop-color="#6fb3a0"/><stop offset=".5" stop-color="#2c6b5d"/><stop offset="1" stop-color="#0f2f29"/>
+            </radialGradient>
+          </defs>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#d8b46a" stroke-opacity=".35" stroke-width=".5"/>
+          <g id="ring"></g>
+          <!-- مؤشر ثابت فوق -->
+          <path class="pointer" d="M50 -1.5 L47 -6 L53 -6 Z" fill="#f0d79c"/>
+          <!-- الشرّابة والمئذنة تحت -->
+          <g transform="translate(50 95)">
+            <line x1="0" y1="0" x2="0" y2="5" stroke="#d8b46a" stroke-width=".6"/>
+            <path d="M-2.2 5 Q0 3.5 2.2 5 L2.6 11 Q0 12 -2.6 11 Z" fill="url(#gGold)"/>
+            <path d="M-2.4 11 L-3.4 18 M-1.2 11 L-1.6 18.5 M0 11 L0 19 M1.2 11 L1.6 18.5 M2.4 11 L3.4 18" stroke="#d8b46a" stroke-width=".45"/>
+          </g>
+        </svg>
+        <button class="tap" id="tap" aria-label="اضغط للعد">
+          <span class="ripple" id="ripple"></span>
+          <span class="num" id="sessionNum">0</span>
+          <span class="sub">اضغط مع كل صلاة</span>
+        </button>
+      </div>
+      <div class="round">الدورة <b id="roundNum">١</b> · الحبة <b id="beadNum">٠</b> من ٣٣</div>
+
+      <div class="milestone" id="milestone"></div>
+
+      <div class="stats">
+        <div class="stat"><b id="todayNum">0</b><span>النهارده</span></div>
+        <div class="stat"><b id="totalNum">0</b><span>الإجمالي</span></div>
+        <div class="stat"><b id="streakNum">0</b><span>أيام متتالية</span></div>
+      </div>
+
+      <div class="row-btns">
+        <button id="newSession">جلسة جديدة</button>
+        <button id="undo">تراجع عن آخر ضغطة</button>
+        <button id="vibeBtn">الاهتزاز: شغّال</button>
+      </div>
+
+      <div class="week">
+        <h3>آخر ٧ أيام</h3>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="row-btns">
+        <button id="resetAll">تصفير الإجمالي</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>اللهم تقبّل</footer>
+
+<script>
+(function(){
+  // ---------- تخزين آمن ----------
+  const KEY = 'my_duas_v1';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+  const S = Object.assign({ fs:22, read:[], view:'duas', total:0, session:0, days:{}, vibe:true }, load());
+
+  const ar = n => Number(n).toLocaleString('ar-EG');
+  const dayKey = d => { const x = d || new Date(); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
+
+  // ---------- التبويبات ----------
+  const navBtns = document.querySelectorAll('nav button');
+  function show(v){
+    S.view = v; save();
+    navBtns.forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === v));
+    window.scrollTo({top:0});
+  }
+  navBtns.forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+  show(S.view);
+
+  // ---------- حجم الخط ----------
+  function applyFs(){ document.documentElement.style.setProperty('--fs', S.fs + 'px'); }
+  document.getElementById('fsUp').onclick = () => { S.fs = Math.min(34, S.fs + 2); applyFs(); save(); };
+  document.getElementById('fsDown').onclick = () => { S.fs = Math.max(16, S.fs - 2); applyFs(); save(); };
+  applyFs();
+
+  // ---------- متابعة القراءة ----------
+  const paras = Array.from(document.querySelectorAll('.dua p'));
+  paras.forEach((p, i) => {
+    if (S.read.includes(i)) p.classList.add('done');
+    p.addEventListener('click', () => {
+      p.classList.toggle('done');
+      S.read = paras.map((x, j) => x.classList.contains('done') ? j : -1).filter(j => j >= 0);
+      save();
+    });
+  });
+  document.getElementById('resetRead').onclick = () => {
+    paras.forEach(p => p.classList.remove('done')); S.read = []; save(); window.scrollTo({top:0, behavior:'smooth'});
+  };
+
+  // ---------- العداد ----------
+  const el = id => document.getElementById(id);
+  const msgs = {
+    33:'ما شاء الله، ٣٣ صلاة',
+    100:'١٠٠ صلاة على الحبيب ﷺ',
+    500:'٥٠٠، بارك الله فيك',
+    1000:'ألف صلاة على النبي ﷺ',
+  };
+  let lastAction = null, msgTimer = null;
+
+  function streak(){
+    let n = 0; const d = new Date();
+    if (!S.days[dayKey(d)]) d.setDate(d.getDate() - 1);
+    while (S.days[dayKey(d)] > 0){ n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function renderBars(){
+    const names = ['أحد','اتنين','تلات','أربع','خميس','جمعة','سبت'];
+    const list = [];
+    for (let i = 6; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); list.push({d, v: S.days[dayKey(d)] || 0}); }
+    const max = Math.max(1, ...list.map(x => x.v));
+    el('bars').innerHTML = list.map(x =>
+      `<div class="bar"><em>${x.v ? ar(x.v) : ''}</em><i style="height:${Math.max(3, x.v / max * 80)}%"></i><small>${names[x.d.getDay()]}</small></div>`
+    ).join('');
+  }
+  // ---------- السبحة ----------
+  const N = 33, STEP = 360 / N, R = 45;
+  const ring = el('ring');
+  const NS = 'http://www.w3.org/2000/svg';
+  const beads = [];
+  for (let i = 0; i < N; i++){
+    const a = i * STEP * Math.PI / 180;
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', (50 + R * Math.sin(a)).toFixed(2));
+    c.setAttribute('cy', (50 - R * Math.cos(a)).toFixed(2));
+    c.setAttribute('r', '3.6');
+    c.setAttribute('class', 'bead');
+    c.setAttribute('fill', 'url(#gWood)');
+    ring.appendChild(c); beads.push(c);
+  }
+  function renderBeads(){
+    ring.style.transform = `rotate(${-S.session * STEP}deg)`;
+    const inRound = S.session % N;
+    const lit = (inRound === 0 && S.session > 0) ? N : inRound;
+    beads.forEach((b, i) => b.setAttribute('fill', i < lit ? 'url(#gGold)' : 'url(#gWood)'));
+    el('roundNum').textContent = ar(Math.floor(Math.max(0, S.session - 1) / N) + 1);
+    el('beadNum').textContent = ar(lit);
+  }
+
+  function render(){
+    renderBeads();
+    el('sessionNum').textContent = ar(S.session);
+    el('todayNum').textContent = ar(S.days[dayKey()] || 0);
+    el('totalNum').textContent = ar(S.total);
+    el('streakNum').textContent = ar(streak());
+    el('vibeBtn').textContent = 'الاهتزاز: ' + (S.vibe ? 'شغّال' : 'مقفول');
+    renderBars();
+  }
+  function flash(t){
+    const m = el('milestone'); m.textContent = t; m.style.opacity = 1;
+    clearTimeout(msgTimer); msgTimer = setTimeout(() => m.style.opacity = 0, 3500);
+  }
+  function count(){
+    const k = dayKey();
+    S.session++; S.total++; S.days[k] = (S.days[k] || 0) + 1;
+    lastAction = k;
+    // احتفظ بآخر ٦٠ يوم بس
+    const keys = Object.keys(S.days).sort(); while (keys.length > 60) delete S.days[keys.shift()];
+    save(); render();
+    const r = el('ripple'); r.classList.remove('go'); void r.offsetWidth; r.classList.add('go');
+    if (S.vibe && navigator.vibrate) navigator.vibrate((S.session % 33 === 0 || S.session % 100 === 0) ? [60,40,60] : 18);
+    if (msgs[S.session]) flash(msgs[S.session]);
+    else if (S.session % 33 === 0) flash('دورة كاملة، ' + ar(S.session / 33) + ' × ٣٣');
+    else if (S.session % 1000 === 0) flash(ar(S.session) + ' صلاة، اللهم تقبّل');
+    else if (S.total % 10000 === 0) flash('الإجمالي وصل ' + ar(S.total) + ' 🤍');
+  }
+  el('tap').addEventListener('click', count);
+  document.addEventListener('keydown', e => {
+    if (S.view === 'salah' && (e.code === 'Space' || e.code === 'Enter')){ e.preventDefault(); count(); }
+  });
+  el('undo').onclick = () => {
+    if (!lastAction || S.session <= 0) return;
+    S.session--; S.total = Math.max(0, S.total - 1);
+    S.days[lastAction] = Math.max(0, (S.days[lastAction] || 0) - 1);
+    save(); render();
+  };
+  el('newSession').onclick = () => { S.session = 0; lastAction = null; save(); render(); };
+  el('vibeBtn').onclick = () => { S.vibe = !S.vibe; save(); render(); };
+
+  // تصفير الإجمالي بضغطتين (من غير نوافذ منبثقة)
+  let armTimer = null;
+  el('resetAll').onclick = function(){
+    if (this.classList.contains('armed')){
+      S.total = 0; S.session = 0; S.days = {}; lastAction = null; save(); render();
+      this.classList.remove('armed'); this.textContent = 'تصفير الإجمالي'; return;
+    }
+    this.classList.add('armed'); this.textContent = 'اضغط تاني للتأكيد';
+    clearTimeout(armTimer);
+    armTimer = setTimeout(() => { this.classList.remove('armed'); this.textContent = 'تصفير الإجمالي'; }, 3000);
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
