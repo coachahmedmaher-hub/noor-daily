@@ -45,9 +45,9 @@
     border-bottom:1px solid var(--line);
   }
   nav button{
-    font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;
+    font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;white-space:nowrap;
     background:transparent;color:var(--muted);border:1px solid var(--line);
-    padding:10px 22px;border-radius:999px;cursor:pointer;transition:.2s;
+    padding:10px 14px;border-radius:999px;cursor:pointer;transition:.2s;
   }
   nav button.active{background:var(--gold);color:#1a1405;border-color:var(--gold)}
 
@@ -178,6 +178,7 @@
 
 <nav>
   <button data-view="duas" class="active">الأدعية</button>
+  <button data-view="jabr">جبر الخاطر</button>
   <button data-view="salah">الصلاة على النبي ﷺ</button>
 </nav>
 
@@ -284,6 +285,50 @@
     <button class="reset-read" id="resetRead">ابدأ القراءة من الأول</button>
   </div>
 
+  <!-- ======== جبر الخاطر ======== -->
+  <div class="view" id="jabr">
+    <div class="tools">
+      <div class="chips">
+        <a class="chip" href="#j1">جبر الخاطر والعزة</a>
+        <a class="chip" href="#j2">الافتقار إلى الله</a>
+      </div>
+      <div class="size">
+        <button class="fsDownBtn" aria-label="تصغير الخط">أ-</button>
+        <button class="fsUpBtn" aria-label="تكبير الخط">أ+</button>
+      </div>
+    </div>
+    <p class="hint">اضغط على أي فقرة بعد ما تقرأها علشان تعرف وصلت لفين</p>
+
+    <section class="dua" id="j1">
+      <h2>دعاء جبر الخاطر والعزة والرزق وتفويض الأمر لله</h2>
+      <p>اللهم إنك تعلم ما أخفيه في صدري، وما يعجز لساني عن وصفه.</p>
+      <p>اللهم إني أشكو إليك ضعف قوتي، وقلة حيلتي.</p>
+      <p>اللهم أغنني بفضلك عمن سواك، واكفني وأهلي ذل الحاجة.</p>
+      <p>اللهم احفظ لأبي وأمي كرامتهما، واجعلني سببًا في راحتهما وعزتهما.</p>
+      <p>اللهم ارزقني من خزائنك رزقًا واسعًا مباركًا، تقر به عيني وعين أهلي.</p>
+      <p>اللهم اجبر خاطري، وأصلح ما بيني وبين رنيم، وألّف بين قلوبنا.</p>
+      <p>اللهم انصرني على عجزي وخوفي وضيق صدري، وارزقني فرجًا يتسع لكل ما ضاق بي.</p>
+      <p>اللهم إني وكلتك أمري كله، فلا تكلني إلى نفسي طرفة عين.</p>
+    </section>
+
+    <section class="dua" id="j2">
+      <h2>دعاء الافتقار إلى الله</h2>
+      <p>اللهم إني قد ضاقت بي الأسباب وأنت رب الأسباب، وقلّت حيلتي وأنت القادر على كل شيء.</p>
+      <p>اللهم إنك تعلم كم تحملت، وكم كتمت، وكم تظاهرت بالقوة، وفي داخلي من الضعف ما لا يعلمه إلا أنت.</p>
+      <p>اللهم إني أستودعك كرامتي وكرامة أهلي، فلا تجعل حاجتنا سببًا في انكسار خواطرنا.</p>
+      <p>اللهم ارزقني رزقًا أرفع به رأس أبي، وأقر به عين أمي، وأطمئن به قلب من أحب، وأجعل لعبادك المحتاجين نصيبًا مما رزقتني.</p>
+      <p>اللهم عوضني عن غربتي ووحدتي، وعن كل ليلة نمت فيها مهمومًا، وعن كل دمعة أخفيتها عن خلقك وأنت أعلم بها.</p>
+      <p>اللهم إني أرجو منك جبرًا يليق بعظمتك وكرمك، ويعجز عقلي عن تصوره، ولساني عن شكره.</p>
+      <p>اللهم اغفر لي ما علمت من ذنوبي وما نسيت وما أحصيته عليّ، وأصلحني واهدني إليك.</p>
+      <p>اللهم إني مغلوب فانتصر لي، وضعيف فقوّني، وفقير فأغنني، ومهموم ففرّج همي، ومنكسر فاجبرني، وحائر فدبّر لي فإني لا أحسن التدبير.</p>
+      <p>اللهم إني رضيت بك ربًا، وفوضت إليك أمري، وأحسنت بك الظن، وأنت أرحم بي من نفسي.</p>
+      <p>وصلِّ اللهم وسلم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين.</p>
+      <p class="ayah">آمين يا رب العالمين</p>
+    </section>
+
+    <button class="reset-read" id="resetReadJ">ابدأ القراءة من الأول</button>
+  </div>
+
   <!-- ======== الصلاة الإبراهيمية ======== -->
   <div class="view" id="salah">
     <div class="salah-text">
@@ -374,8 +419,8 @@
 
   // ---------- حجم الخط ----------
   function applyFs(){ document.documentElement.style.setProperty('--fs', S.fs + 'px'); }
-  document.getElementById('fsUp').onclick = () => { S.fs = Math.min(34, S.fs + 2); applyFs(); save(); };
-  document.getElementById('fsDown').onclick = () => { S.fs = Math.max(16, S.fs - 2); applyFs(); save(); };
+  document.querySelectorAll('#fsUp, .fsUpBtn').forEach(b => b.onclick = () => { S.fs = Math.min(34, S.fs + 2); applyFs(); save(); });
+  document.querySelectorAll('#fsDown, .fsDownBtn').forEach(b => b.onclick = () => { S.fs = Math.max(16, S.fs - 2); applyFs(); save(); });
   applyFs();
 
   // ---------- متابعة القراءة ----------
@@ -388,9 +433,15 @@
       save();
     });
   });
-  document.getElementById('resetRead').onclick = () => {
-    paras.forEach(p => p.classList.remove('done')); S.read = []; save(); window.scrollTo({top:0, behavior:'smooth'});
-  };
+  // كل صفحة ليها زرار "ابدأ من الأول" بيمسح علامات الصفحة دي بس
+  ['resetRead', 'resetReadJ'].forEach(id => {
+    const btn = document.getElementById(id);
+    btn.onclick = () => {
+      btn.closest('.view').querySelectorAll('.dua p').forEach(p => p.classList.remove('done'));
+      S.read = paras.map((x, j) => x.classList.contains('done') ? j : -1).filter(j => j >= 0);
+      save(); window.scrollTo({top:0, behavior:'smooth'});
+    };
+  });
 
   // ---------- العداد ----------
   const el = id => document.getElementById(id);
